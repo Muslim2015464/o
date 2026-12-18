@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>জাতীয় ভাই | Sci-Fi Gemini AI</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Marked.js for Markdown Rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- Google Fonts: Bengali + Sci-Fi Display + Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Orbitron"', '"Hind Siliguri"', 'sans-serif'],
+            bengali: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            space: {
+              950: '#050811',
+              900: '#070d1c',
+              850: '#0b152d',
+              800: '#101f42',
+            },
+            neon: {
+              cyan: '#00f0ff',
+              blue: '#3b82f6',
+              emerald: '#00ffaa',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Global Sci-Fi Styling & Custom Scrollbar */
+    :root {
+      color-scheme: dark;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #050811;
+      color: #e2e8f0;
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Ambient Cyber Grid Overlay */
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
+    }
+
+    /* Glassmorphism Panel */
+    .glass-hud {
+      background: rgba(11, 21, 45, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.07);
+    }
+
+    .glass-input {
+      background: rgba(5, 8, 17, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.09);
+    }
+
+    /* Neon Glow Text & Borders */
+    .neon-text-cyan {
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
+    }
+
+    .neon-border-hover:hover {
+      border-color: rgba(0, 240, 255, 0.65);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.22);
+    }
+
+    /* Ambient Cyber Grid Overlay */
+    .cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
+    }
+
+    /* Glassmorphism Panel */
+    .glass-hud {
+      background: rgba(9, 19, 43, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.06);
+    }
+
+    .glass-input {
+      background: rgba(5, 11, 26, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.08);
+    }
+
+    /* Neon Glow Text & Borders */
+    .neon-text-cyan {
+      text-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+    }
+
+    .neon-border-hover:hover {
+      border-color: rgba(34, 211, 238, 0.65);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(3, 7, 18, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(34, 211, 238, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(34, 211, 238, 0.6);
+    }
+
+    /* Markdown Content Styling inside Assistant Bubbles */
+    .prose-sci-fi {
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: #e2e8f0;
+      word-break: break-word;
+    }
+    .prose-sci-fi p {
+      margin-bottom: 0.75rem;
+    }
+    .prose-sci-fi p:last-child {
+      margin-bottom: 0;
+    }
+    .prose-sci-fi h1, .prose-sci-fi h2, .prose-sci-fi h3 {
+      font-weight: 700;
+      color: #67e8f9;
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .prose-sci-fi ul, .prose-sci-fi ol {
+      margin: 0.5rem 0 0.75rem 1.35rem;
+    }
+    .prose-sci-fi ul { list-style-type: disc; }
+    .prose-sci-fi ol { list-style-type: decimal; }
+    .prose-sci-fi li { margin-bottom: 0.25rem; }
+    .prose-sci-fi strong { color: #f8fafc; font-weight: 600; }
+    .prose-sci-fi a {
+      color: #38bdf8;
+      text-decoration: underline;
+    }
+    .prose-sci-fi blockquote {
+      border-left: 3px solid #22d3ee;
+      padding-left: 0.85rem;
+      margin: 0.75rem 0;
+      color: #94a3b8;
+      font-style: italic;
+    }
+    .prose-sci-fi table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.85rem 0;
+      font-size: 0.88rem;
+      display: block;
+      overflow-x: auto;
+    }
+    .prose-sci-fi th, .prose-sci-fi td {
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    .prose-sci-fi th {
+      background: rgba(34, 211, 238, 0.12);
+      color: #67e8f9;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .prose-sci-fi code:not(pre code) {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(34, 211, 238, 0.12);
+      color: #67e8f9;
+      padding: 0.12rem 0.35rem;
+      border-radius: 0.35rem;
+      font-size: 0.86em;
+    }
+
+    /* Sci-Fi Pulse Animation for Typing Indicator */
+    @keyframes scanPulse {
+      0%, 100% { opacity: 0.25; transform: scaleY(0.6); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+    .scan-bar {
+      animation: scanPulse 1.1s infinite ease-in-out;
+    }
+    .scan-bar:nth-child(2) { animation-delay: 0.15s; }
+    .scan-bar:nth-child(3) { animation-delay: 0.3s; }
+    .scan-bar:nth-child(4) { animation-delay: 0.45s; }
+
+    /* Message Entry Animation */
+    @keyframes msgFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-enter {
+      animation: msgFadeIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="relative h-screen w-full flex flex-col selection:bg-cyan-500/30 selection:text-cyan-100">
+
+  <!-- Animated Starfield Background Canvas -->
+  <canvas id="starfield-canvas" class="fixed inset-0 z-0 pointer-events-none"></canvas>
+  <!-- Subtle Cyber Grid Layer -->
+  <div class="fixed inset-0 z-0 cyber-grid pointer-events-none"></div>
+
+  <!-- Drag & Drop Fullscreen Overlay -->
+  <div id="drop-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-space-950/85 backdrop-blur-md border-2 border-dashed border-cyan-400 m-4 rounded-3xl transition-opacity">
+    <div class="text-center p-6">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-cyan-500/15 border border-cyan-400/50 flex items-center justify-center text-cyan-300 shadow-[0_0_25px_rgba(34,211,238,0.3)]">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+        </svg>
+      </div>
+      <h2 class="text-xl font-bold text-cyan-300 neon-text-cyan">ফাইল এখানে ড্রপ করুন</h2>
+      <p class="text-sm text-slate-300 mt-1 font-mono">Images (PNG, JPG, WEBP, GIF) • PDF • TXT • CSV • JSON • MD</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Sci-Fi HUD Header -->
+  <header class="relative z-20 glass-hud border-x-0 border-t-0 px-3 sm:px-6 py-3 flex items-center justify-between gap-2 shrink-0">
+    <!-- Brand Identity -->
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-600/30 border border-cyan-400/50 flex items-center justify-center shadow-[0_0_15px_rgba(34,211,238,0.28)] shrink-0">
+        <!-- Custom Sci-Fi Emblem SVG -->
+        <svg class="w-6 h-6 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 22V12M21 7l-9 5-9-5"/>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor" class="text-emerald-400"/>
+        </svg>
+        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-space-900"></span>
+      </div>
+      <div class="min-w-0">
+        <h1 class="text-lg sm:text-xl font-bold tracking-wide text-white flex items-center gap-2 truncate">
+          <span class="neon-text-cyan">জাতীয় ভাই</span>
+          <span class="hidden sm:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 tracking-widest">AI HUD</span>
+        </h1>
+        <div class="flex items-center gap-2 text-[10px] sm:text-[11px] font-mono text-slate-400 truncate">
+          <span class="text-cyan-400/90">MODEL: gemini-3.5-flash-lite</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Controls & Status -->
+    <div class="flex items-center gap-2 shrink-0">
+      <!-- API Key Status Pill -->
+      <button
+        id="status-key-btn"
+        onclick="openSettingsModal()"
+        class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-mono border transition-all duration-200 cursor-pointer"
+        title="Manage API Key"
+      >
+        <span id="status-dot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+        <span id="status-text">KEY MISSING</span>
+      </button>
+
+      <!-- Clear Chat / New Mission Button -->
+      <button
+        onclick="clearChat()"
+        class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800/70 hover:bg-slate-700/80 border border-slate-700/80 hover:border-cyan-400/40 text-slate-200 text-xs font-medium transition-all cursor-pointer"
+        title="New Mission (Clear Chat)"
+      >
+        <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+        <span class="hidden sm:inline">নতুন চ্যাট</span>
+      </button>
+
+      <!-- Settings / API Key Button -->
+      <button
+        onclick="openSettingsModal()"
+        class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs font-semibold transition-all shadow-[0_0_12px_rgba(34,211,238,0.15)] cursor-pointer"
+        title="API Key Settings"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+        </svg>
+        <span class="hidden sm:inline">API Key</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Chat Scroll Area -->
+  <main id="chat-scroll-area" class="relative z-10 flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6">
+    <div id="chat-container" class="max-w-4xl mx-auto w-full flex flex-col gap-5 pb-4">
+
+      <!-- Welcoming Sci-Fi Hero Screen (Visible when no messages) -->
+      <section id="hero-screen" class="my-auto py-6 sm:py-12 flex flex-col items-center text-center">
+        <div class="relative mb-6">
+          <div class="absolute inset-0 rounded-full bg-cyan-400/20 blur-2xl animate-pulse"></div>
+          <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl glass-hud border-cyan-400/50 flex items-center justify-center shadow-[0_0_35px_rgba(34,211,238,0.28)]">
+            <svg class="w-11 h-11 sm:w-12 sm:h-12 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22V12M21 7l-9 5-9-5"/>
+              <circle cx="12" cy="12" r="2.5" fill="currentColor" class="text-emerald-400"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald-400 mb-2">
+          ● System Online • Ready for Transmission
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white neon-text-cyan mb-3">
+          জাতীয় ভাই এ স্বাগতম
+        </h2>
+        <p class="max-w-xl text-sm sm:text-base text-slate-300 leading-relaxed mb-8 px-2">
+          আপনার ব্যক্তিগত সাই-ফাই এআই সহকারী। টেক্সট, ছবি এবং পিডিএফ/ডকুমেন্ট পাঠিয়ে যেকোনো প্রশ্ন করুন — Powered by
+          <span class="font-mono text-cyan-300">gemini-3.5-flash-lite</span>.
+        </p>
+
+        <!-- Quick Starter Prompt Chips -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl px-2">
+          <button onclick="useStarterPrompt('বাংলাদেশে বসে ফ্রি ওয়েবসাইট Vercel-এ ডিপ্লয় করার সহজ ধাপগুলো বলো।')" class="glass-hud neon-border-hover rounded-2xl p-4 text-left transition-all cursor-pointer group">
+            <div class="text-xs font-mono text-cyan-400 mb-1 flex items-center gap-1.5">
+              <span>🚀</span> DEPLOYMENT GUIDE
+            </div>
+            <div class="text-sm text-slate-200 group-hover:text-white">
+              Vercel-এ ওয়েবসাইট ডিপ্লয় করার সহজ ধাপগুলো বলো
+            </div>
+          </button>
+
+          <button onclick="useStarterPrompt('Write a clean Python function to analyze a CSV file and summarize key statistics.')" class="glass-hud neon-border-hover rounded-2xl p-4 text-left transition-all cursor-pointer group">
+            <div class="text-xs font-mono text-emerald-400 mb-1 flex items-center gap-1.5">
+              <span>💻</span> CODE SYNTHESIS
+            </div>
+            <div class="text-sm text-slate-200 group-hover:text-white">
+              Write a Python script to analyze CSV statistics
+            </div>
+          </button>
+
+          <button onclick="useStarterPrompt('আমি একটি ছবি বা PDF ডকুমেন্ট আপলোড করতে চাই — কীভাবে সেরা বিশ্লেষণ পাবো?')" class="glass-hud neon-border-hover rounded-2xl p-4 text-left transition-all cursor-pointer group">
+            <div class="text-xs font-mono text-blue-400 mb-1 flex items-center gap-1.5">
+              <span>📎</span> MULTIMODAL TIP
+            </div>
+            <div class="text-sm text-slate-200 group-hover:text-white">
+              ছবি বা PDF বিশ্লেষণের জন্য সেরা টিপস দাও
+            </div>
+          </button>
+
+          <button onclick="useStarterPrompt('Explain quantum computing in simple terms with a futuristic sci-fi analogy.')" class="glass-hud neon-border-hover rounded-2xl p-4 text-left transition-all cursor-pointer group">
+            <div class="text-xs font-mono text-cyan-400 mb-1 flex items-center gap-1.5">
+              <span>🧠</span> SCI-FI SCIENCE
+            </div>
+            <div class="text-sm text-slate-200 group-hover:text-white">
+              Explain quantum computing with a sci-fi analogy
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Messages List Container -->
+      <div id="messages-list" class="flex flex-col gap-5"></div>
+
+      <!-- Typing / Processing Indicator -->
+      <div id="typing-indicator" class="hidden items-start gap-3 msg-enter">
+        <div class="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center shrink-0 mt-1">
+          <svg class="w-4 h-4 text-cyan-300 animate-spin" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-opacity="0.25"/>
+            <path d="M12 3a9 9 0 019 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="glass-hud rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-3">
+          <div class="flex items-end gap-1 h-4">
+            <span class="scan-bar w-1 h-full bg-cyan-400 rounded-full"></span>
+            <span class="scan-bar w-1 h-full bg-emerald-400 rounded-full"></span>
+            <span class="scan-bar w-1 h-full bg-blue-400 rounded-full"></span>
+            <span class="scan-bar w-1 h-full bg-cyan-300 rounded-full"></span>
+          </div>
+          <span class="font-mono text-xs text-cyan-300 tracking-wider">PROCESSING SIGNAL...</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Bottom Input Command Deck -->
+  <footer class="relative z-20 px-3 sm:px-6 pb-3 sm:pb-5 pt-2 shrink-0">
+    <div class="max-w-4xl mx-auto w-full">
+
+      <!-- Attached File Preview Chips -->
+      <div id="attachment-previews" class="hidden flex-wrap gap-2 mb-2.5 px-1"></div>
+
+      <!-- Input Box Wrapper -->
+      <div class="glass-input rounded-2xl p-2 sm:p-2.5 flex items-end gap-2 transition-all focus-within:border-cyan-400/70 focus-within:shadow-[0_0_28px_rgba(34,211,238,0.18)]">
+
+        <!-- Hidden File Input -->
+        <input
+          type="file"
+          id="file-input"
+          multiple
+          accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,.txt,.csv,.json,.md,.js,.ts,.py,.html,.css,.xml"
+          class="hidden"
+          onchange="handleFileSelect(event)"
+        />
+
+        <!-- Attachment Button -->
+        <button
+          onclick="document.getElementById('file-input').click()"
+          class="p-2.5 sm:p-3 rounded-xl bg-slate-800/80 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400/50 text-cyan-300 transition-all shrink-0 cursor-pointer"
+          title="ছবি বা ডকুমেন্ট যুক্ত করুন (Image, PDF, TXT, CSV, JSON, MD)"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+          </svg>
+        </button>
+
+        <!-- Prompt Textarea -->
+        <textarea
+          id="user-input"
+          rows="1"
+          placeholder="জাতীয় ভাইকে কিছু জিজ্ঞাসা করুন... (বাংলা বা English)"
+          class="flex-1 bg-transparent text-slate-100 placeholder-slate-400 text-sm sm:text-base resize-none focus:outline-none py-2.5 px-1 max-h-40 overflow-y-auto leading-relaxed"
+          oninput="autoResizeTextarea(this)"
+          onkeydown="handleInputKeydown(event)"
+        ></textarea>
+
+        <!-- Send Button -->
+        <button
+          id="send-btn"
+          onclick="sendMessage()"
+          class="p-2.5 sm:p-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-space-950 font-bold transition-all shadow-[0_0_16px_rgba(34,211,238,0.35)] shrink-0 cursor-pointer"
+          title="পাঠান (Enter)"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Subtle Footer Hint -->
+      <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-slate-500 mt-2 px-2">
+        <span>Enter = Send • Shift+Enter = New Line</span>
+        <span class="hidden sm:inline text-cyan-500/70">Drag & drop images / PDFs anywhere</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- API Key Settings Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass-hud border-cyan-400/40 rounded-3xl w-full max-w-md p-6 shadow-[0_0_40px_rgba(34,211,238,0.18)] relative">
+      <!-- Close Button -->
+      <button onclick="closeSettingsModal()" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/80 transition cursor-pointer" title="Close">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-white">Gemini API Key</h3>
+          <p class="text-[11px] font-mono text-cyan-400">MODEL: gemini-3.5-flash-lite</p>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+        আপনার নিজস্ব Gemini API Key নিচে পেস্ট করুন। এটি শুধুমাত্র আপনার ব্রাউজারের <span class="font-mono text-cyan-300">localStorage</span>-এ সংরক্ষিত থাকবে এবং সরাসরি Google Gemini API-তে কল করবে।
+      </p>
+
+      <!-- API Key Input Group -->
+      <div class="relative mb-3">
+        <input
+          type="password"
+          id="api-key-input"
+          placeholder="AIzaSy..."
+          class="w-full bg-space-950/90 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-3 pr-12 text-sm font-mono text-slate-100 placeholder-slate-500 focus:outline-none transition"
+        />
+        <button
+          type="button"
+          onclick="toggleApiKeyVisibility()"
+          class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyan-300 p-1 cursor-pointer"
+          title="Show/Hide Key"
+        >
+          <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Link to Google AI Studio -->
+      <a
+        href="https://aistudio.google.com/apikey"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-xs text-cyan-400 hover:text-cyan-300 underline mb-5"
+      >
+        Google AI Studio থেকে ফ্রি API Key নিন
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+        </svg>
+      </a>
+
+      <!-- Modal Action Buttons -->
+      <div class="flex items-center justify-between gap-3">
+        <button
+          onclick="clearApiKey()"
+          class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-semibold transition cursor-pointer"
+        >
+          Clear Key
+        </button>
+        <div class="flex items-center gap-2">
+          <button
+            onclick="closeSettingsModal()"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            onclick="saveApiKey()"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-space-950 text-xs font-bold shadow-[0_0_16px_rgba(34,211,238,0.3)] transition cursor-pointer"
+          >
+            Save Key
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // Constants & State
+    const MODEL_NAME = 'gemini-3.5-flash-lite';
+    const STORAGE_KEY = 'jatiyo_bhai_gemini_api_key';
+
+    let conversationHistory = []; // Multi-turn Gemini `contents` format
+    let pendingAttachments = [];  // Files staged before sending
+    let isGenerating = false;
+
+    // System Instruction for "জাতীয় ভাই"
+    const SYSTEM_INSTRUCTION =
+      'You are "জাতীয় ভাই" (Jatiyo Bhai), a brilliant, friendly, futuristic sci-fi AI assistant. ' +
+      'Respond naturally in the language the user writes in (Bengali or English, or a clear mix when helpful). ' +
+      'Be accurate, concise, well-structured with Markdown when useful, and helpful with text, images, and documents.';
+
+    // Configure Marked.js
+    if (window.marked) {
+      marked.setOptions({
+        breaks: true,
+        gfm: true,
+      });
+    }
+
+    // ============================================
+    // 1. INITIALIZATION & STARFIELD ANIMATION
+    // ============================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateApiKeyStatusUI();
+      initStarfield();
+      setupDragAndDrop();
+    });
+
+    function initStarfield() {
+      const canvas = document.getElementById('starfield-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height, stars;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        stars = Array.from({ length: Math.min(110, Math.floor((width * height) / 14000)) }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.4 + 0.3,
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: (Math.random() - 0.5) * 0.14,
+          alpha: Math.random() * 0.7 + 0.25,
+          color: Math.random() > 0.75 ? '34, 211, 238' : (Math.random() > 0.5 ? '16, 185, 129' : '226, 232, 240'),
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const s of stars) {
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.x < 0) s.x = width;
+          if (s.x > width) s.x = 0;
+          if (s.y < 0) s.y = height;
+          if (s.y > height) s.y = 0;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${s.color}, ${s.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      animate();
+    }
+
+    // ============================================
+    // 2. TOAST NOTIFICATION & CLIPBOARD HELPERS
+    // ============================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colorClass =
+        type === 'error'
+          ? 'border-rose-500/60 text-rose-200 bg-rose-950/90'
+          : type === 'success'
+          ? 'border-emerald-400/60 text-emerald-200 bg-emerald-950/90'
+          : 'border-cyan-400/60 text-cyan-100 bg-space-900/90';
+
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border backdrop-blur-md text-xs font-mono shadow-lg transition-all duration-300 ${colorClass}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(20px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function copyTextToClipboard(text, successMsg = 'Copied to clipboard!') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast('Failed to copy text', 'error');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // ============================================
+    // 3. API KEY MANAGEMENT
+    // ============================================
+    function getApiKey() {
+      return (localStorage.getItem(STORAGE_KEY) || '').trim();
+    }
+
+    function updateApiKeyStatusUI() {
+      const key = getApiKey();
+      const btn = document.getElementById('status-key-btn');
+      const dot = document.getElementById('status-dot');
+      const text = document.getElementById('status-text');
+
+      if (!btn || !dot || !text) return;
+
+      if (key) {
+        btn.className =
+          'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[10px] sm:text-[11px] font-mono border border-[#00ffaa]/50 bg-[#00ffaa]/10 text-[#00ffaa] transition-all cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-[#00ffaa] shadow-[0_0_8px_#00ffaa]';
+        text.textContent = 'CONNECTED';
+      } else {
+        btn.className =
+          'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[10px] sm:text-[11px] font-mono border border-amber-400/50 bg-amber-500/10 text-amber-300 transition-all cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]';
+        text.textContent = 'KEY MISSING';
+      }
+    }
+
+    function openSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      const input = document.getElementById('api-key-input');
+      input.value = getApiKey();
+      input.type = 'password';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleApiKeyVisibility() {
+      const input = document.getElementById('api-key-input');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function saveApiKey() {
+      const input = document.getElementById('api-key-input');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('দয়া করে একটি বৈধ API Key দিন', 'error');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, val);
+      updateApiKeyStatusUI();
+      closeSettingsModal();
+      showToast('API Key সফলভাবে সংরক্ষিত হয়েছে!', 'success');
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById('api-key-input').value = '';
+      updateApiKeyStatusUI();
+      showToast('API Key মুছে ফেলা হয়েছে', 'info');
+    }
+
+    // ============================================
+    // 4. MULTIMODAL FILE ATTACHMENTS & DRAG/DROP
+    // ============================================
+    function setupDragAndDrop() {
+      const overlay = document.getElementById('drop-overlay');
+      let dragCounter = 0;
+
+      window.addEventListener('dragenter', (e) => {
+        e.preventDefault();
+        dragCounter++;
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      });
+
+      window.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        dragCounter--;
+        if (dragCounter <= 0) {
+          dragCounter = 0;
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+        }
+      });
+
+      window.addEventListener('dragover', (e) => e.preventDefault());
+
+      window.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dragCounter = 0;
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        if (e.dataTransfer && e.dataTransfer.files.length > 0) {
+          processFiles(Array.from(e.dataTransfer.files));
+        }
+      });
+    }
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    async function processFiles(files) {
+      const textExtensions = /\.(txt|csv|json|md|js|ts|jsx|tsx|py|html|css|xml|log)$/i;
+
+      for (const file of files) {
+        try {
+          if (file.size > 15 * 1024 * 1024) {
+            showToast(`${file.name} অনেক বড় (সর্বোচ্চ 15MB)`, 'error');
+            continue;
+          }
+
+          if (file.type.startsWith('image/')) {
+            const dataUrl = await readFileAsDataURL(file);
+            const base64 = dataUrl.split(',')[1];
+            pendingAttachments.push({
+              id: crypto.randomUUID(),
+              kind: 'image',
+              name: file.name,
+              size: formatFileSize(file.size),
+              mimeType: file.type,
+              dataUrl,
+              base64,
+            });
+          } else if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+            const dataUrl = await readFileAsDataURL(file);
+            const base64 = dataUrl.split(',')[1];
+            pendingAttachments.push({
+              id: crypto.randomUUID(),
+              kind: 'pdf',
+              name: file.name,
+              size: formatFileSize(file.size),
+              mimeType: 'application/pdf',
+              base64,
+            });
+          } else if (file.type.startsWith('text/') || textExtensions.test(file.name)) {
+            const textContent = await readFileAsText(file);
+            pendingAttachments.push({
+              id: crypto.randomUUID(),
+              kind: 'text',
+              name: file.name,
+              size: formatFileSize(file.size),
+              mimeType: file.type || 'text/plain',
+              textContent,
+            });
+          } else {
+            showToast(`Unsupported file: ${file.name}`, 'error');
+          }
+        } catch (err) {
+          showToast(`Failed to read ${file.name}`, 'error');
+        }
+      }
+      renderAttachmentPreviews();
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsText(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsText(file);
+      });
+    }
+
+    function removeAttachment(id) {
+      pendingAttachments = pendingAttachments.filter((a) => a.id !== id);
+      renderAttachmentPreviews();
+    }
+
+    function renderAttachmentPreviews() {
+      const container = document.getElementById('attachment-previews');
+      if (pendingAttachments.length === 0) {
+        container.classList.add('hidden');
+        container.classList.remove('flex');
+        container.innerHTML = '';
+        return;
+      }
+
+      container.classList.remove('hidden');
+      container.classList.add('flex');
+      container.innerHTML = pendingAttachments
+        .map((att) => {
+          if (att.kind === 'image') {
+            return `
+              <div class="relative group flex items-center gap-2 p-1.5 pr-2.5 rounded-xl bg-space-850 border border-[#00f0ff]/35">
+                <img src="${att.dataUrl}" alt="${escapeHtml(att.name)}" class="w-10 h-10 object-cover rounded-lg border border-slate-700" />
+                <div class="flex flex-col min-w-0">
+                  <span class="text-xs text-slate-200 max-w-[120px] truncate">${escapeHtml(att.name)}</span>
+                  <span class="text-[10px] font-mono text-slate-400">${escapeHtml(att.size || '')}</span>
+                </div>
+                <button onclick="removeAttachment('${att.id}')" class="ml-1 text-slate-400 hover:text-rose-400 transition cursor-pointer" title="Remove">
+                  ✕
+                </button>
+              </div>`;
+          }
+          const badge = att.kind === 'pdf' ? 'PDF' : 'DOC';
+          const badgeColor = att.kind === 'pdf' ? 'bg-rose-500/20 text-rose-300' : 'bg-[#00ffaa]/15 text-[#00ffaa]';
+          return `
+            <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-space-850 border border-[#00f0ff]/35">
+              <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${badgeColor}">${badge}</span>
+              <div class="flex flex-col min-w-0">
+                <span class="text-xs text-slate-200 max-w-[140px] truncate">${escapeHtml(att.name)}</span>
+                <span class="text-[10px] font-mono text-slate-400">${escapeHtml(att.size || '')}</span>
+              </div>
+              <button onclick="removeAttachment('${att.id}')" class="ml-1 text-slate-400 hover:text-rose-400 transition cursor-pointer" title="Remove">
+                ✕
+              </button>
+            </div>`;
+        })
+        .join('');
+    }
+
+    // ============================================
+    // 5. CHAT & GEMINI API INTEGRATION
+    // ============================================
+    function autoResizeTextarea(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 160) + 'px';
+    }
+
+    function handleInputKeydown(event) {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+      }
+    }
+
+    function useStarterPrompt(text) {
+      const input = document.getElementById('user-input');
+      input.value = text;
+      autoResizeTextarea(input);
+      input.focus();
+      sendMessage();
+    }
+
+    function hideHeroScreen() {
+      const hero = document.getElementById('hero-screen');
+      if (hero) hero.classList.add('hidden');
+    }
+
+    function scrollToBottom() {
+      const area = document.getElementById('chat-scroll-area');
+      area.scrollTo({ top: area.scrollHeight, behavior: 'smooth' });
+    }
+
+    function clearChat() {
+      conversationHistory = [];
+      pendingAttachments = [];
+      renderAttachmentPreviews();
+      document.getElementById('messages-list').innerHTML = '';
+      const hero = document.getElementById('hero-screen');
+      if (hero) hero.classList.remove('hidden');
+      showToast('নতুন মিশন শুরু হয়েছে', 'info');
+    }
+
+    async function sendMessage() {
+      if (isGenerating) return;
+
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        openSettingsModal();
+        showToast('প্রথমে আপনার Gemini API Key যোগ করুন', 'error');
+        return;
+      }
+
+      const input = document.getElementById('user-input');
+      const text = input.value.trim();
+      const attachmentsToSend = [...pendingAttachments];
+
+      if (!text && attachmentsToSend.length === 0) return;
+
+      hideHeroScreen();
+
+      // Build Gemini `parts` array for this user turn
+      const userParts = [];
+
+      for (const att of attachmentsToSend) {
+        if (att.kind === 'image') {
+          userParts.push({
+            inlineData: { mimeType: att.mimeType, data: att.base64 },
+          });
+        } else if (att.kind === 'pdf') {
+          userParts.push({
+            inlineData: { mimeType: 'application/pdf', data: att.base64 },
+          });
+        } else if (att.kind === 'text') {
+          userParts.push({
+            text: `\n\n[Attached File: ${att.name}]\n\`\`\`\n${att.textContent}\n\`\`\`\n`,
+          });
+        }
+      }
+
+      if (text) {
+        userParts.push({ text });
+      } else if (attachmentsToSend.length > 0) {
+        userParts.push({ text: 'Please analyze the attached file(s).' });
+      }
+
+      // Update state & reset input UI
+      conversationHistory.push({ role: 'user', parts: userParts });
+      appendUserMessageUI(text, attachmentsToSend);
+
+      input.value = '';
+      input.style.height = 'auto';
+      pendingAttachments = [];
+      renderAttachmentPreviews();
+      scrollToBottom();
+
+      await generateBotResponse(apiKey);
+    }
+
+    async function regenerateLastResponse() {
+      if (isGenerating || conversationHistory.length === 0) return;
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        openSettingsModal();
+        return;
+      }
+
+      // Remove last model message if present
+      if (conversationHistory[conversationHistory.length - 1].role === 'model') {
+        conversationHistory.pop();
+        const messagesList = document.getElementById('messages-list');
+        if (messagesList.lastElementChild) {
+          messagesList.lastElementChild.remove();
+        }
+      }
+
+      await generateBotResponse(apiKey);
+    }
+
+    async function generateBotResponse(apiKey) {
+      isGenerating = true;
+      document.getElementById('send-btn').disabled = true;
+      const typing = document.getElementById('typing-indicator');
+      typing.classList.remove('hidden');
+      typing.classList.add('flex');
+      scrollToBottom();
+
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        // Note: Do NOT send temperature, topP, topK, or penalty parameters for gemini-3.5-flash-lite
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: SYSTEM_INSTRUCTION }],
+            },
+            contents: conversationHistory,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          const errMsg = data?.error?.message || `HTTP ${response.status} Error`;
+          throw new Error(errMsg);
+        }
+
+        const candidate = data?.candidates?.[0];
+        const replyText =
+          candidate?.content?.parts?.map((p) => p.text || '').join('') ||
+          'কোনো উত্তর পাওয়া যায়নি।';
+
+        conversationHistory.push({
+          role: 'model',
+          parts: [{ text: replyText }],
+        });
+
+        appendBotMessageUI(replyText);
+      } catch (err) {
+        console.error('Gemini API Error:', err);
+        appendErrorMessageUI(err.message || 'API এর সাথে সংযোগ করা যায়নি।');
+        showToast('API Error: ' + (err.message || 'Connection failed'), 'error');
+      } finally {
+        isGenerating = false;
+        document.getElementById('send-btn').disabled = false;
+        typing.classList.add('hidden');
+        typing.classList.remove('flex');
+        scrollToBottom();
+      }
+    }
+
+    // ============================================
+    // 6. MESSAGE RENDERING
+    // ============================================
+    function appendUserMessageUI(text, attachments) {
+      const list = document.getElementById('messages-list');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex justify-end msg-enter';
+
+      let attHtml = '';
+      if (attachments && attachments.length > 0) {
+        attHtml = `<div class="flex flex-wrap gap-2 mb-2 justify-end">`;
+        for (const att of attachments) {
+          if (att.kind === 'image') {
+            attHtml += `<img src="${att.dataUrl}" alt="${escapeHtml(att.name)}" class="max-h-44 rounded-xl border border-cyan-300/40 object-cover" />`;
+          } else {
+            const label = att.kind === 'pdf' ? 'PDF' : 'DOC';
+            attHtml += `<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-space-950/60 border border-cyan-300/30 text-xs text-cyan-100">
+              <span class="font-mono text-[10px] font-bold text-emerald-300">[${label}]</span>
+              <span class="truncate max-w-[160px]">${escapeHtml(att.name)}</span>
+            </div>`;
+          }
+        }
+        attHtml += `</div>`;
+      }
+
+      const textHtml = text
+        ? `<div class="whitespace-pre-wrap text-sm sm:text-base leading-relaxed">${escapeHtml(text)}</div>`
+        : '';
+
+      wrapper.innerHTML = `
+        <div class="max-w-[88%] sm:max-w-[78%] rounded-2xl rounded-tr-sm bg-gradient-to-br from-cyan-600/30 to-blue-700/35 border border-cyan-400/35 px-4 py-3 text-slate-100 shadow-[0_0_18px_rgba(34,211,238,0.08)]">
+          ${attHtml}
+          ${textHtml}
+        </div>
+      `;
+      list.appendChild(wrapper);
+    }
+
+    function appendBotMessageUI(markdownText) {
+      const list = document.getElementById('messages-list');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex items-start gap-2.5 sm:gap-3 msg-enter group';
+
+      const parsedHtml = window.marked ? marked.parse(markdownText) : escapeHtml(markdownText);
+
+      wrapper.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center shrink-0 mt-1 shadow-[0_0_12px_rgba(34,211,238,0.2)]">
+          <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" class="text-emerald-400"/>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="glass-hud rounded-2xl rounded-tl-sm px-4 py-3.5 text-slate-100">
+            <div class="prose-sci-fi">${parsedHtml}</div>
+          </div>
+          <div class="flex items-center gap-2 mt-1.5 px-1 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+            <button class="copy-msg-btn flex items-center gap-1 text-[11px] font-mono text-slate-400 hover:text-cyan-300 px-2 py-1 rounded-lg hover:bg-slate-800/70 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              Copy
+            </button>
+            <button onclick="regenerateLastResponse()" class="flex items-center gap-1 text-[11px] font-mono text-slate-400 hover:text-emerald-300 px-2 py-1 rounded-lg hover:bg-slate-800/70 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+              Regenerate
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Attach Copy Message handler
+      wrapper.querySelector('.copy-msg-btn').addEventListener('click', () => {
+        copyTextToClipboard(markdownText, 'Response copied!');
+      });
+
+      // Enhance Code Blocks with Header + Copy Button
+      enhanceCodeBlocks(wrapper);
+
+      list.appendChild(wrapper);
+    }
+
+    function enhanceCodeBlocks(container) {
+      const preBlocks = container.querySelectorAll('pre');
+      preBlocks.forEach((pre) => {
+        const code = pre.querySelector('code');
+        const rawCode = code ? code.innerText : pre.innerText;
+        let lang = 'CODE';
+        if (code && code.className) {
+          const match = code.className.match(/language-([a-zA-Z0-9]+)/);
+          if (match) lang = match[1].toUpperCase();
+        }
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'my-3 rounded-xl overflow-hidden border border-cyan-500/25 bg-space-950/90';
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between px-3 py-1.5 bg-space-850 border-b border-cyan-500/20 text-[11px] font-mono text-cyan-300';
+        header.innerHTML = `<span>${escapeHtml(lang)}</span>`;
+
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'text-slate-300 hover:text-emerald-300 transition cursor-pointer';
+        copyBtn.textContent = 'Copy Code';
+        copyBtn.onclick = () => copyTextToClipboard(rawCode, 'Code copied!');
+        header.appendChild(copyBtn);
+
+        pre.parentNode.insertBefore(wrapper, pre);
+        pre.className = 'p-3.5 overflow-x-auto text-xs sm:text-[13px] font-mono text-slate-200 leading-relaxed m-0';
+        wrapper.appendChild(header);
+        wrapper.appendChild(pre);
+      });
+    }
+
+    function appendErrorMessageUI(message) {
+      const list = document.getElementById('messages-list');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex items-start gap-3 msg-enter';
+      wrapper.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-center shrink-0 mt-1 text-rose-400">
+          !
+        </div>
+        <div class="rounded-2xl rounded-tl-sm px-4 py-3 bg-rose-950/60 border border-rose-500/40 text-rose-200 text-sm">
+          <strong class="font-mono text-xs text-rose-400 block mb-1">TRANSMISSION ERROR</strong>
+          ${escapeHtml(message)}
+        </div>
+      `;
+      list.appendChild(wrapper);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
